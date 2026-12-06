@@ -44,9 +44,7 @@ Makine Öğrenmesi · Derin Öğrenme · Doğal Dil İşleme · Zaman Serileri �
 
 Bursa, Türkiye · Yapay zekâ, veri ve ürün geliştirme alanlarında iş birliklerine açığım.
 
-=====================================================================
 
-# Enes Berke Karaoğlan
 
 **Software Developer (Full Stack) · AI & Machine Learning · Community Founder**
 

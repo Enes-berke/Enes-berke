@@ -107,4 +107,47 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
     <img alt="GitHub aktivite dashboard" width="100%" src="assets/dashboard-light.svg" />
   </picture>
 </p>
- 
+
+<details>
+<summary><b>📅 Günlük</b> · son 30 gün</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gunluk-dark.svg" />
+  <img alt="Günlük katkılar" width="100%" src="assets/gunluk-light.svg" />
+</picture>
+
+</details>
+
+<details>
+<summary><b>🗓️ Haftalık</b> · son 26 hafta</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/haftalik-dark.svg" />
+  <img alt="Haftalık katkılar" width="100%" src="assets/haftalik-light.svg" />
+</picture>
+
+</details>
+
+<details>
+<summary><b>📈 Aylık</b> · son 12 ay</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/aylik-dark.svg" />
+  <img alt="Aylık katkılar" width="100%" src="assets/aylik-light.svg" />
+</picture>
+
+</details>
+
+<details>
+<summary><b>🏆 Yıllık</b> · tüm yıllar</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/yillik-dark.svg" />
+  <img alt="Yıllık katkılar" width="100%" src="assets/yillik-light.svg" />
+</picture>
+
+</details>

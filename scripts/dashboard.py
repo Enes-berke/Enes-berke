@@ -26,6 +26,29 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 }"""
 
 
+YEARS_QUERY = """
+query($login: String!) {
+  user(login: $login) { contributionsCollection { contributionYears } }
+}"""
+
+
+def gql(token, query, variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    req = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
+        "Authorization": f"bearer {token}", "Content-Type": "application/json",
+        "User-Agent": "profile-dashboard"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    if "errors" in data:
+        raise SystemExit(data["errors"])
+    return data["data"]
+
+
+def fetch_years(user, token):
+    d = gql(token, YEARS_QUERY, {"login": user})
+    return sorted(d["user"]["contributionsCollection"]["contributionYears"])
+
+
 def fetch_days(user, token, start, end):
     body = json.dumps({"query": QUERY, "variables": {
         "login": user,
@@ -139,9 +162,9 @@ def smooth_path(pts, floor=None):
 def nice_max(v):
     step = max(v / 4, 1)
     mag = 10 ** int(math.floor(math.log10(step)))
-    for m in (1, 2, 5, 10):
+    for m in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10):
         if step <= m * mag:
-            return int(m * mag * 4)
+            return round(m * mag * 4, 6)
     return int(40 * mag)
 
 
@@ -229,10 +252,13 @@ def render(s, user, today, theme):
     add(f'<path d="{line}" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>')
 
     # ay etiketleri
+    pi = max(range(len(cur)), key=lambda i: cur[i])
     for i, (y_, m_) in enumerate(s["month_keys"]):
         x = cx0 + cw * i / 11
         add(f'<text x="{x:.1f}" y="{cy0+ch+20}" fill="{t["muted"]}" font-size="10" text-anchor="middle">{MONTHS_TR[m_-1]}</text>')
         add(f'<circle cx="{x:.1f}" cy="{pc[i][1]:.1f}" r="2.6" fill="{t["a1"]}" opacity="0.9"/>')
+        if i != pi and cur[i] > 0:
+            add(f'<text x="{x:.1f}" y="{pc[i][1]-9:.1f}" fill="{t["text"]}" font-size="10" font-weight="600" text-anchor="middle">{cur[i]}</text>')
 
     # zirve işareti
     pi = max(range(len(cur)), key=lambda i: cur[i])
@@ -273,6 +299,96 @@ def render(s, user, today, theme):
     return "\n".join(o)
 
 
+def render_chart(title, subtitle, values, labels, theme, label_idx, show_values=True):
+    """Tek panelli çizgi grafik: her noktanın üstünde değeri yazar."""
+    t = THEMES[theme]
+    W, H = 1000, 340
+    o = []
+    add = o.append
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">')
+    add(f'''<defs>
+  <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="{t['a1']}"/><stop offset="1" stop-color="{t['a2']}"/></linearGradient>
+  <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['a1']}" stop-opacity="0.35"/><stop offset="1" stop-color="{t['a1']}" stop-opacity="0"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>''')
+    add(f'<rect width="{W}" height="{H}" rx="14" fill="{t["bg"]}"/>')
+    add(f'<rect x="16" y="16" width="{W-32}" height="{H-32}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+    add(f'<text x="36" y="46" fill="{t["text"]}" font-size="13" font-weight="700" letter-spacing="1">{title}</text>')
+    add(f'<text x="36" y="64" fill="{t["muted"]}" font-size="10.5">{subtitle}</text>')
+    total = sum(values)
+    add(f'<text x="{W-36}" y="46" fill="{t["text"]}" font-size="20" font-weight="700" text-anchor="end">{fmt(total)}</text>')
+    add(f'<text x="{W-36}" y="64" fill="{t["muted"]}" font-size="10.5" text-anchor="end">toplam katkı</text>')
+
+    cx0, cy0, cw, ch = 70, 100, W - 120, H - 160
+    n = len(values)
+    ymax = nice_max(max(values + [1]) * 1.2)
+    for i in range(5):
+        v = ymax * i / 4
+        y = cy0 + ch - ch * i / 4
+        add(f'<line x1="{cx0}" y1="{y:.1f}" x2="{cx0+cw}" y2="{y:.1f}" stroke="{t["grid"]}"/>')
+        add(f'<text x="{cx0-10}" y="{y+3.5:.1f}" fill="{t["muted"]}" font-size="10" text-anchor="end">{v:g}</text>')
+    step = cw / (n - 1) if n > 1 else 0
+    x_of = (lambda i: cx0 + step * i) if n > 1 else (lambda i: cx0 + cw / 2)
+    pts = [(x_of(i), cy0 + ch - ch * v / ymax) for i, v in enumerate(values)]
+    if n > 1:
+        line = smooth_path(pts, cy0 + ch)
+        add(f'<path d="{line} L{pts[-1][0]:.1f},{cy0+ch} L{pts[0][0]:.1f},{cy0+ch} Z" fill="url(#ar)"/>')
+        add(f'<path d="{line}" fill="none" stroke="url(#ln)" stroke-width="5" opacity="0.35" filter="url(#gl)"/>')
+        add(f'<path d="{line}" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>')
+    pi = max(range(n), key=lambda i: values[i])
+    small = n > 20
+    for i, (x, y) in enumerate(pts):
+        if i in label_idx:
+            add(f'<text x="{x:.1f}" y="{cy0+ch+20}" fill="{t["muted"]}" font-size="10" text-anchor="middle">{labels[i]}</text>')
+        if i == pi and values[i] > 0:
+            add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{t["a1"]}" opacity="0.25"/>')
+            add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{t["bg"]}" stroke="{t["a1"]}" stroke-width="2.4"/>')
+            add(f'<text x="{x:.1f}" y="{y-12:.1f}" fill="{t["a1"]}" font-size="11" font-weight="700" text-anchor="middle">{values[i]}</text>')
+            continue
+        add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2 if small else 2.8}" fill="{t["a1"]}"/>')
+        if show_values and values[i] > 0:
+            add(f'<text x="{x:.1f}" y="{y-8:.1f}" fill="{t["text"]}" font-size="{8.5 if small else 10}" font-weight="600" text-anchor="middle">{values[i]}</text>')
+    add("</svg>")
+    return "\n".join(o)
+
+
+def period_charts(days, today, years):
+    out = {}
+    # günlük: son 30 gün
+    ds = [today - dt.timedelta(days=29 - i) for i in range(30)]
+    out["gunluk"] = ("GÜNLÜK KATKILAR", "Son 30 gün",
+                     [days.get(d, 0) for d in ds],
+                     [f"{d.day} {MONTHS_TR[d.month-1]}" for d in ds],
+                     {i for i in range(30) if (29 - i) % 5 == 0})
+    # haftalık: son 26 hafta (pazartesi başlangıçlı)
+    monday = today - dt.timedelta(days=today.weekday())
+    ws = [monday - dt.timedelta(weeks=25 - i) for i in range(26)]
+    wv = [sum(days.get(w + dt.timedelta(days=k), 0) for k in range(7)) for w in ws]
+    out["haftalik"] = ("HAFTALIK KATKILAR", "Son 26 hafta",
+                       wv, [f"{w.day} {MONTHS_TR[w.month-1]}" for w in ws],
+                       {i for i in range(26) if (25 - i) % 3 == 0})
+    # aylık: son 12 ay
+    keys = []
+    y, m = today.year, today.month
+    for _ in range(12):
+        keys.append((y, m))
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    keys.reverse()
+    per_month = defaultdict(int)
+    for d, c in days.items():
+        per_month[(d.year, d.month)] += c
+    out["aylik"] = ("AYLIK KATKILAR", "Son 12 ay",
+                    [per_month[k] for k in keys],
+                    [f"{MONTHS_TR[m-1]} {str(y)[2:]}" for y, m in keys], set(range(12)))
+    # yıllık: hesabın açıldığı yıldan bu yana
+    yv = [sum(c for d, c in days.items() if d.year == yr) for yr in years]
+    out["yillik"] = ("YILLIK KATKILAR", f"{years[0]}'den bugüne",
+                     yv, [str(yr) for yr in years], set(range(len(years))))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="Enes-berke")
@@ -284,16 +400,27 @@ def main():
     cur_start = today - dt.timedelta(days=364)
     prev_start = cur_start - dt.timedelta(days=365)
     if a.demo:
-        days = demo_days(prev_start, today)
+        years = list(range(2022, today.year + 1))
+        days = demo_days(dt.date(years[0], 1, 1), today)
     else:
         token = os.environ["GITHUB_TOKEN"]
-        days = fetch_days(a.user, token, cur_start, today)
+        years = fetch_years(a.user, token)
+        if today.year not in years:
+            years.append(today.year)
+        days = {}
+        for yr in years:
+            days.update(fetch_days(a.user, token, dt.date(yr, 1, 1), min(dt.date(yr, 12, 31), today)))
+        # geçen yılla karşılaştırma için önceki 12 ayın tamamı da gerekli
         days.update(fetch_days(a.user, token, prev_start, cur_start - dt.timedelta(days=1)))
     s = compute(days, today)
+    charts = period_charts(days, today, years)
     os.makedirs(a.out, exist_ok=True)
     for theme in THEMES:
         with open(os.path.join(a.out, f"dashboard-{theme}.svg"), "w", encoding="utf-8") as f:
             f.write(render(s, a.user, today, theme))
+        for name, (title, sub, vals, labels, idx) in charts.items():
+            with open(os.path.join(a.out, f"{name}-{theme}.svg"), "w", encoding="utf-8") as f:
+                f.write(render_chart(title, sub, vals, labels, theme, idx))
     print("toplam:", s["total"], "| bu ay:", s["this_month"])
 
 

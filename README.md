@@ -35,26 +35,10 @@ Makine Öğrenmesi · Derin Öğrenme · Doğal Dil İşleme · Zaman Serileri �
  
 ### Teknolojiler
  
-**Diller:** Python, TypeScript, SQL, R
-**Veri & ML:** NumPy, Pandas, scikit-learn, TensorFlow, XGBoost, Jupyter
-**Uygulama Geliştirme:** React Native, Expo, Node.js, PostgreSQL, Supabase, Docker
+**Diller:** Python, TypeScript, SQL, R<br>
+**Veri & ML:** NumPy, Pandas, scikit-learn, TensorFlow, XGBoost, Jupyter<br>
+**Uygulama Geliştirme:** React Native, Expo, Node.js, PostgreSQL, Supabase, Docker<br>
 **Araçlar:** Git, Streamlit, Kaggle
- 
-### GitHub Aktivitem
- 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=GITHUB_KULLANICI_ADIN&locale=tr&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF&stroke=30363D&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&currStreakNum=E6EDF3" />
-    <img alt="GitHub toplam katkı ve seri istatistikleri" src="https://streak-stats.demolab.com?user=GITHUB_KULLANICI_ADIN&locale=tr&hide_border=true&background=FFFFFF&ring=0969DA&fire=0969DA&currStreakLabel=0969DA&stroke=D0D7DE&sideNums=1F2328&sideLabels=57606A&dates=57606A&currStreakNum=1F2328" />
-  </picture>
-</p>
- 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=GITHUB_KULLANICI_ADIN&bg_color=0D1117&color=E6EDF3&title_color=E6EDF3&line=58A6FF&point=FFFFFF&area=true&area_color=58A6FF&hide_border=true&radius=8&custom_title=Katk%C4%B1%20Grafi%C4%9Fi" />
-    <img alt="GitHub aktivite grafiği" width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=GITHUB_KULLANICI_ADIN&bg_color=FFFFFF&color=1F2328&title_color=1F2328&line=0969DA&point=0969DA&area=true&area_color=0969DA&hide_border=true&radius=8&custom_title=Katk%C4%B1%20Grafi%C4%9Fi" />
-  </picture>
-</p>
  
 ---
  
@@ -97,28 +81,30 @@ Machine Learning · Deep Learning · NLP · Time Series · Generative AI · Full
  
 ### Technologies
  
-**Languages:** Python, TypeScript, SQL, R
-**Data & ML:** NumPy, Pandas, scikit-learn, TensorFlow, XGBoost, Jupyter
-**Application Development:** React Native, Expo, Node.js, PostgreSQL, Supabase, Docker
+**Languages:** Python, TypeScript, SQL, R<br>
+**Data & ML:** NumPy, Pandas, scikit-learn, TensorFlow, XGBoost, Jupyter<br>
+**Application Development:** React Native, Expo, Node.js, PostgreSQL, Supabase, Docker<br>
 **Tools:** Git, Streamlit, Kaggle
- 
-### GitHub Activity
- 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=GITHUB_KULLANICI_ADIN&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF&stroke=30363D&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&currStreakNum=E6EDF3" />
-    <img alt="GitHub total contributions and streak stats" src="https://streak-stats.demolab.com?user=GITHUB_KULLANICI_ADIN&hide_border=true&background=FFFFFF&ring=0969DA&fire=0969DA&currStreakLabel=0969DA&stroke=D0D7DE&sideNums=1F2328&sideLabels=57606A&dates=57606A&currStreakNum=1F2328" />
-  </picture>
-</p>
- 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=GITHUB_KULLANICI_ADIN&bg_color=0D1117&color=E6EDF3&title_color=E6EDF3&line=58A6FF&point=FFFFFF&area=true&area_color=58A6FF&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
-    <img alt="GitHub activity graph" width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=GITHUB_KULLANICI_ADIN&bg_color=FFFFFF&color=1F2328&title_color=1F2328&line=0969DA&point=0969DA&area=true&area_color=0969DA&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
-  </picture>
-</p>
  
 ---
  
 Based in Bursa, Turkey · Open to collaboration on AI, data and product development.
+ 
+---
+ 
+### GitHub Aktivitem · GitHub Activity
+ 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Enes-berke&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF&stroke=30363D&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&currStreakNum=E6EDF3" />
+    <img alt="GitHub total contributions and streak stats" src="https://streak-stats.demolab.com?user=Enes-berke&hide_border=true&background=FFFFFF&ring=0969DA&fire=0969DA&currStreakLabel=0969DA&stroke=D0D7DE&sideNums=1F2328&sideLabels=57606A&dates=57606A&currStreakNum=1F2328" />
+  </picture>
+</p>
+ 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Enes-berke&bg_color=0D1117&color=E6EDF3&title_color=E6EDF3&line=58A6FF&point=FFFFFF&area=true&area_color=58A6FF&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
+    <img alt="GitHub activity graph" width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Enes-berke&bg_color=FFFFFF&color=1F2328&title_color=1F2328&line=0969DA&point=0969DA&area=true&area_color=0969DA&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
+  </picture>
+</p>
  

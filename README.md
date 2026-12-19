@@ -103,6 +103,17 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
  
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Enes-berke&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=0D1117&title_color=58A6FF&text_color=E6EDF3&icon_color=58A6FF&hide_border=true" />
+    <img alt="GitHub stats" height="170" src="https://github-readme-stats.vercel.app/api?username=Enes-berke&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=FFFFFF&title_color=0969DA&text_color=1F2328&icon_color=0969DA&hide_border=true" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Enes-berke&layout=compact&langs_count=8&bg_color=0D1117&title_color=58A6FF&text_color=E6EDF3&icon_color=58A6FF&hide_border=true" />
+    <img alt="Top languages" height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Enes-berke&layout=compact&langs_count=8&bg_color=FFFFFF&title_color=0969DA&text_color=1F2328&icon_color=0969DA&hide_border=true" />
+  </picture>
+</p>
+ 
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Enes-berke&bg_color=0D1117&color=E6EDF3&title_color=E6EDF3&line=58A6FF&point=FFFFFF&area=true&area_color=58A6FF&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
     <img alt="GitHub activity graph" width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Enes-berke&bg_color=FFFFFF&color=1F2328&title_color=1F2328&line=0969DA&point=0969DA&area=true&area_color=0969DA&hide_border=true&radius=8&custom_title=Contribution%20Graph" />
   </picture>

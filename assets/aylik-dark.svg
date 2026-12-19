@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<defs>
+  <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+  <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1000" height="340" rx="14" fill="#0D1117"/>
+<rect x="16" y="16" width="968" height="308" rx="10" fill="#161B22" stroke="#30363D"/>
+<text x="36" y="46" fill="#E6EDF3" font-size="13" font-weight="700" letter-spacing="1">AYLIK KATKILAR</text>
+<text x="36" y="64" fill="#8B949E" font-size="10.5">Son 12 ay</text>
+<text x="964" y="46" fill="#E6EDF3" font-size="20" font-weight="700" text-anchor="end">243</text>
+<text x="964" y="64" fill="#8B949E" font-size="10.5" text-anchor="end">toplam katkı</text>
+<line x1="70" y1="280.0" x2="950" y2="280.0" stroke="#21262D"/>
+<text x="60" y="283.5" fill="#8B949E" font-size="10" text-anchor="end">0</text>
+<line x1="70" y1="235.0" x2="950" y2="235.0" stroke="#21262D"/>
+<text x="60" y="238.5" fill="#8B949E" font-size="10" text-anchor="end">25</text>
+<line x1="70" y1="190.0" x2="950" y2="190.0" stroke="#21262D"/>
+<text x="60" y="193.5" fill="#8B949E" font-size="10" text-anchor="end">50</text>
+<line x1="70" y1="145.0" x2="950" y2="145.0" stroke="#21262D"/>
+<text x="60" y="148.5" fill="#8B949E" font-size="10" text-anchor="end">75</text>
+<line x1="70" y1="100.0" x2="950" y2="100.0" stroke="#21262D"/>
+<text x="60" y="103.5" fill="#8B949E" font-size="10" text-anchor="end">100</text>
+<path d="M70.0,260.2 C83.3,262.0 123.3,276.1 150.0,271.0 C176.7,265.9 203.3,231.4 230.0,229.6 C256.7,227.8 283.3,255.4 310.0,260.2 C336.7,265.0 363.3,276.1 390.0,258.4 C416.7,240.7 443.3,163.6 470.0,154.0 C496.7,144.4 523.3,179.8 550.0,200.8 C576.7,221.8 603.3,266.8 630.0,280.0 C656.7,280.0 683.3,280.0 710.0,280.0 C736.7,280.0 763.3,280.0 790.0,280.0 C816.7,279.7 843.3,280.0 870.0,278.2 C896.7,259.9 936.7,188.2 950.0,170.2 L950.0,280 L70.0,280 Z" fill="url(#ar)"/>
+<path d="M70.0,260.2 C83.3,262.0 123.3,276.1 150.0,271.0 C176.7,265.9 203.3,231.4 230.0,229.6 C256.7,227.8 283.3,255.4 310.0,260.2 C336.7,265.0 363.3,276.1 390.0,258.4 C416.7,240.7 443.3,163.6 470.0,154.0 C496.7,144.4 523.3,179.8 550.0,200.8 C576.7,221.8 603.3,266.8 630.0,280.0 C656.7,280.0 683.3,280.0 710.0,280.0 C736.7,280.0 763.3,280.0 790.0,280.0 C816.7,279.7 843.3,280.0 870.0,278.2 C896.7,259.9 936.7,188.2 950.0,170.2" fill="none" stroke="url(#ln)" stroke-width="5" opacity="0.35" filter="url(#gl)"/>
+<path d="M70.0,260.2 C83.3,262.0 123.3,276.1 150.0,271.0 C176.7,265.9 203.3,231.4 230.0,229.6 C256.7,227.8 283.3,255.4 310.0,260.2 C336.7,265.0 363.3,276.1 390.0,258.4 C416.7,240.7 443.3,163.6 470.0,154.0 C496.7,144.4 523.3,179.8 550.0,200.8 C576.7,221.8 603.3,266.8 630.0,280.0 C656.7,280.0 683.3,280.0 710.0,280.0 C736.7,280.0 763.3,280.0 790.0,280.0 C816.7,279.7 843.3,280.0 870.0,278.2 C896.7,259.9 936.7,188.2 950.0,170.2" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>
+<text x="70.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Oca 26</text>
+<circle cx="70.0" cy="260.2" r="2.8" fill="#22D3EE"/>
+<text x="70.0" y="252.2" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">11</text>
+<text x="150.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Şub 26</text>
+<circle cx="150.0" cy="271.0" r="2.8" fill="#22D3EE"/>
+<text x="150.0" y="263.0" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">5</text>
+<text x="230.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Mar 26</text>
+<circle cx="230.0" cy="229.6" r="2.8" fill="#22D3EE"/>
+<text x="230.0" y="221.6" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">28</text>
+<text x="310.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Nis 26</text>
+<circle cx="310.0" cy="260.2" r="2.8" fill="#22D3EE"/>
+<text x="310.0" y="252.2" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">11</text>
+<text x="390.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">May 26</text>
+<circle cx="390.0" cy="258.4" r="2.8" fill="#22D3EE"/>
+<text x="390.0" y="250.4" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">12</text>
+<text x="470.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Haz 26</text>
+<circle cx="470.0" cy="154.0" r="7" fill="#22D3EE" opacity="0.25"/>
+<circle cx="470.0" cy="154.0" r="4" fill="#0D1117" stroke="#22D3EE" stroke-width="2.4"/>
+<text x="470.0" y="142.0" fill="#22D3EE" font-size="11" font-weight="700" text-anchor="middle">70</text>
+<text x="550.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Tem 26</text>
+<circle cx="550.0" cy="200.8" r="2.8" fill="#22D3EE"/>
+<text x="550.0" y="192.8" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">44</text>
+<text x="630.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Ağu 26</text>
+<circle cx="630.0" cy="280.0" r="2.8" fill="#22D3EE"/>
+<text x="710.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Eyl 26</text>
+<circle cx="710.0" cy="280.0" r="2.8" fill="#22D3EE"/>
+<text x="790.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Eki 26</text>
+<circle cx="790.0" cy="280.0" r="2.8" fill="#22D3EE"/>
+<text x="870.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Kas 26</text>
+<circle cx="870.0" cy="278.2" r="2.8" fill="#22D3EE"/>
+<text x="870.0" y="270.2" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">1</text>
+<text x="950.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">Ara 26</text>
+<circle cx="950.0" cy="170.2" r="2.8" fill="#22D3EE"/>
+<text x="950.0" y="162.2" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle">61</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+<defs>
+  <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+  <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1000" height="340" rx="14" fill="#0D1117"/>
+<rect x="16" y="16" width="968" height="308" rx="10" fill="#161B22" stroke="#30363D"/>
+<text x="36" y="46" fill="#E6EDF3" font-size="13" font-weight="700" letter-spacing="1">HAFTALIK KATKILAR</text>
+<text x="36" y="64" fill="#8B949E" font-size="10.5">Son 26 hafta</text>
+<text x="964" y="46" fill="#E6EDF3" font-size="20" font-weight="700" text-anchor="end">127</text>
+<text x="964" y="64" fill="#8B949E" font-size="10.5" text-anchor="end">toplam katkı</text>
+<line x1="70" y1="280.0" x2="950" y2="280.0" stroke="#21262D"/>
+<text x="60" y="283.5" fill="#8B949E" font-size="10" text-anchor="end">0</text>
+<line x1="70" y1="235.0" x2="950" y2="235.0" stroke="#21262D"/>
+<text x="60" y="238.5" fill="#8B949E" font-size="10" text-anchor="end">15</text>
+<line x1="70" y1="190.0" x2="950" y2="190.0" stroke="#21262D"/>
+<text x="60" y="193.5" fill="#8B949E" font-size="10" text-anchor="end">30</text>
+<line x1="70" y1="145.0" x2="950" y2="145.0" stroke="#21262D"/>
+<text x="60" y="148.5" fill="#8B949E" font-size="10" text-anchor="end">45</text>
+<line x1="70" y1="100.0" x2="950" y2="100.0" stroke="#21262D"/>
+<text x="60" y="103.5" fill="#8B949E" font-size="10" text-anchor="end">60</text>
+<path d="M70.0,235.0 C75.9,225.5 93.5,170.5 105.2,178.0 C116.9,185.5 128.7,269.5 140.4,280.0 C152.1,280.0 163.9,242.5 175.6,241.0 C187.3,239.5 199.1,264.5 210.8,271.0 C222.5,277.5 234.3,278.5 246.0,280.0 C257.7,280.0 269.5,280.0 281.2,280.0 C292.9,280.0 304.7,280.0 316.4,280.0 C328.1,280.0 339.9,280.0 351.6,280.0 C363.3,280.0 375.1,280.0 386.8,280.0 C398.5,280.0 410.3,280.0 422.0,280.0 C433.7,280.0 445.5,280.0 457.2,280.0 C468.9,280.0 480.7,280.0 492.4,280.0 C504.1,280.0 515.9,280.0 527.6,280.0 C539.3,280.0 551.1,280.0 562.8,280.0 C574.5,280.0 586.3,280.0 598.0,280.0 C609.7,280.0 621.5,280.0 633.2,280.0 C644.9,280.0 656.7,280.0 668.4,280.0 C680.1,280.0 691.9,280.0 703.6,280.0 C715.3,280.0 727.1,280.0 738.8,280.0 C750.5,280.0 762.3,280.0 774.0,280.0 C785.7,280.0 797.5,280.0 809.2,280.0 C820.9,280.0 832.7,280.0 844.4,280.0 C856.1,279.0 867.9,280.0 879.6,274.0 C891.3,253.5 903.1,165.5 914.8,157.0 C926.5,148.5 944.1,212.0 950.0,223.0 L950.0,280 L70.0,280 Z" fill="url(#ar)"/>
+<path d="M70.0,235.0 C75.9,225.5 93.5,170.5 105.2,178.0 C116.9,185.5 128.7,269.5 140.4,280.0 C152.1,280.0 163.9,242.5 175.6,241.0 C187.3,239.5 199.1,264.5 210.8,271.0 C222.5,277.5 234.3,278.5 246.0,280.0 C257.7,280.0 269.5,280.0 281.2,280.0 C292.9,280.0 304.7,280.0 316.4,280.0 C328.1,280.0 339.9,280.0 351.6,280.0 C363.3,280.0 375.1,280.0 386.8,280.0 C398.5,280.0 410.3,280.0 422.0,280.0 C433.7,280.0 445.5,280.0 457.2,280.0 C468.9,280.0 480.7,280.0 492.4,280.0 C504.1,280.0 515.9,280.0 527.6,280.0 C539.3,280.0 551.1,280.0 562.8,280.0 C574.5,280.0 586.3,280.0 598.0,280.0 C609.7,280.0 621.5,280.0 633.2,280.0 C644.9,280.0 656.7,280.0 668.4,280.0 C680.1,280.0 691.9,280.0 703.6,280.0 C715.3,280.0 727.1,280.0 738.8,280.0 C750.5,280.0 762.3,280.0 774.0,280.0 C785.7,280.0 797.5,280.0 809.2,280.0 C820.9,280.0 832.7,280.0 844.4,280.0 C856.1,279.0 867.9,280.0 879.6,274.0 C891.3,253.5 903.1,165.5 914.8,157.0 C926.5,148.5 944.1,212.0 950.0,223.0" fill="none" stroke="url(#ln)" stroke-width="5" opacity="0.35" filter="url(#gl)"/>
+<path d="M70.0,235.0 C75.9,225.5 93.5,170.5 105.2,178.0 C116.9,185.5 128.7,269.5 140.4,280.0 C152.1,280.0 163.9,242.5 175.6,241.0 C187.3,239.5 199.1,264.5 210.8,271.0 C222.5,277.5 234.3,278.5 246.0,280.0 C257.7,280.0 269.5,280.0 281.2,280.0 C292.9,280.0 304.7,280.0 316.4,280.0 C328.1,280.0 339.9,280.0 351.6,280.0 C363.3,280.0 375.1,280.0 386.8,280.0 C398.5,280.0 410.3,280.0 422.0,280.0 C433.7,280.0 445.5,280.0 457.2,280.0 C468.9,280.0 480.7,280.0 492.4,280.0 C504.1,280.0 515.9,280.0 527.6,280.0 C539.3,280.0 551.1,280.0 562.8,280.0 C574.5,280.0 586.3,280.0 598.0,280.0 C609.7,280.0 621.5,280.0 633.2,280.0 C644.9,280.0 656.7,280.0 668.4,280.0 C680.1,280.0 691.9,280.0 703.6,280.0 C715.3,280.0 727.1,280.0 738.8,280.0 C750.5,280.0 762.3,280.0 774.0,280.0 C785.7,280.0 797.5,280.0 809.2,280.0 C820.9,280.0 832.7,280.0 844.4,280.0 C856.1,279.0 867.9,280.0 879.6,274.0 C891.3,253.5 903.1,165.5 914.8,157.0 C926.5,148.5 944.1,212.0 950.0,223.0" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="70.0" cy="235.0" r="2" fill="#22D3EE"/>
+<text x="70.0" y="227.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">15</text>
+<text x="105.2" y="300" fill="#8B949E" font-size="10" text-anchor="middle">29 Haz</text>
+<circle cx="105.2" cy="178.0" r="2" fill="#22D3EE"/>
+<text x="105.2" y="170.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">34</text>
+<circle cx="140.4" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="175.6" cy="241.0" r="2" fill="#22D3EE"/>
+<text x="175.6" y="233.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">13</text>
+<text x="210.8" y="300" fill="#8B949E" font-size="10" text-anchor="middle">20 Tem</text>
+<circle cx="210.8" cy="271.0" r="2" fill="#22D3EE"/>
+<text x="210.8" y="263.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">3</text>
+<circle cx="246.0" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="281.2" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="316.4" y="300" fill="#8B949E" font-size="10" text-anchor="middle">10 Ağu</text>
+<circle cx="316.4" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="351.6" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="386.8" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="422.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">31 Ağu</text>
+<circle cx="422.0" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="457.2" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="492.4" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="527.6" y="300" fill="#8B949E" font-size="10" text-anchor="middle">21 Eyl</text>
+<circle cx="527.6" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="562.8" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="598.0" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="633.2" y="300" fill="#8B949E" font-size="10" text-anchor="middle">12 Eki</text>
+<circle cx="633.2" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="668.4" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="703.6" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="738.8" y="300" fill="#8B949E" font-size="10" text-anchor="middle">2 Kas</text>
+<circle cx="738.8" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="774.0" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="809.2" cy="280.0" r="2" fill="#22D3EE"/>
+<text x="844.4" y="300" fill="#8B949E" font-size="10" text-anchor="middle">23 Kas</text>
+<circle cx="844.4" cy="280.0" r="2" fill="#22D3EE"/>
+<circle cx="879.6" cy="274.0" r="2" fill="#22D3EE"/>
+<text x="879.6" y="266.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">2</text>
+<circle cx="914.8" cy="157.0" r="7" fill="#22D3EE" opacity="0.25"/>
+<circle cx="914.8" cy="157.0" r="4" fill="#0D1117" stroke="#22D3EE" stroke-width="2.4"/>
+<text x="914.8" y="145.0" fill="#22D3EE" font-size="11" font-weight="700" text-anchor="middle">41</text>
+<text x="950.0" y="300" fill="#8B949E" font-size="10" text-anchor="middle">14 Ara</text>
+<circle cx="950.0" cy="223.0" r="2" fill="#22D3EE"/>
+<text x="950.0" y="215.0" fill="#E6EDF3" font-size="8.5" font-weight="600" text-anchor="middle">19</text>
+</svg>

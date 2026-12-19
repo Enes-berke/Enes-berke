@@ -20,9 +20,9 @@
 <text x="60" y="148.5" fill="#57606A" font-size="10" text-anchor="end">240</text>
 <line x1="70" y1="100.0" x2="950" y2="100.0" stroke="#E6E9ED"/>
 <text x="60" y="103.5" fill="#57606A" font-size="10" text-anchor="end">320</text>
-<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,221.0 510.0,227.1 C583.3,233.2 656.7,239.4 730.0,225.4 C803.3,211.5 913.3,157.0 950.0,143.3 L950.0,280 L70.0,280 Z" fill="url(#ar)"/>
-<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,221.0 510.0,227.1 C583.3,233.2 656.7,239.4 730.0,225.4 C803.3,211.5 913.3,157.0 950.0,143.3" fill="none" stroke="url(#ln)" stroke-width="5" opacity="0.35" filter="url(#gl)"/>
-<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,221.0 510.0,227.1 C583.3,233.2 656.7,239.4 730.0,225.4 C803.3,211.5 913.3,157.0 950.0,143.3" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,220.8 510.0,227.1 C583.3,233.4 656.7,240.7 730.0,226.6 C803.3,212.4 913.3,156.2 950.0,142.2 L950.0,280 L70.0,280 Z" fill="url(#ar)"/>
+<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,220.8 510.0,227.1 C583.3,233.4 656.7,240.7 730.0,226.6 C803.3,212.4 913.3,156.2 950.0,142.2" fill="none" stroke="url(#ln)" stroke-width="5" opacity="0.35" filter="url(#gl)"/>
+<path d="M70.0,279.4 C106.7,264.3 216.7,197.6 290.0,188.9 C363.3,180.2 436.7,220.8 510.0,227.1 C583.3,233.4 656.7,240.7 730.0,226.6 C803.3,212.4 913.3,156.2 950.0,142.2" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>
 <text x="70.0" y="300" fill="#57606A" font-size="10" text-anchor="middle">2022</text>
 <circle cx="70.0" cy="279.4" r="2.8" fill="#0891B2"/>
 <text x="70.0" y="271.4" fill="#1F2328" font-size="10" font-weight="600" text-anchor="middle">1</text>
@@ -33,10 +33,10 @@
 <circle cx="510.0" cy="227.1" r="2.8" fill="#0891B2"/>
 <text x="510.0" y="219.1" fill="#1F2328" font-size="10" font-weight="600" text-anchor="middle">94</text>
 <text x="730.0" y="300" fill="#57606A" font-size="10" text-anchor="middle">2025</text>
-<circle cx="730.0" cy="225.4" r="2.8" fill="#0891B2"/>
-<text x="730.0" y="217.4" fill="#1F2328" font-size="10" font-weight="600" text-anchor="middle">97</text>
+<circle cx="730.0" cy="226.6" r="2.8" fill="#0891B2"/>
+<text x="730.0" y="218.6" fill="#1F2328" font-size="10" font-weight="600" text-anchor="middle">95</text>
 <text x="950.0" y="300" fill="#57606A" font-size="10" text-anchor="middle">2026</text>
-<circle cx="950.0" cy="143.3" r="7" fill="#0891B2" opacity="0.25"/>
-<circle cx="950.0" cy="143.3" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2.4"/>
-<text x="950.0" y="131.3" fill="#0891B2" font-size="11" font-weight="700" text-anchor="middle">243</text>
+<circle cx="950.0" cy="142.2" r="7" fill="#0891B2" opacity="0.25"/>
+<circle cx="950.0" cy="142.2" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2.4"/>
+<text x="950.0" y="130.2" fill="#0891B2" font-size="11" font-weight="700" text-anchor="middle">245</text>
 </svg>

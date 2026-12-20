@@ -237,13 +237,17 @@ def render(s, user, today, theme):
     add(f'<rect width="{W}" height="{H}" rx="14" fill="{t["bg"]}"/>')
 
     # --- başlık
-    add(f'<rect x="16" y="16" width="{W-32}" height="52" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>')
-    add(f'<rect x="28" y="26" width="32" height="32" rx="8" fill="url(#ln)" opacity="0.16"/>')
-    add(f'<rect x="28" y="26" width="32" height="32" rx="8" fill="none" stroke="url(#ln)" stroke-width="1.5"/>')
-    add(f'<path d="M36 46 l6 -8 l5 4.5 l7 -11" fill="none" stroke="url(#ln)" stroke-width="2" '
+    add(f'<rect x="16" y="16" width="{W-32}" height="52" rx="14" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+    add(f'<rect x="16" y="16" width="3" height="52" rx="1.5" fill="url(#ln)"/>')
+    add(f'<rect x="30" y="25" width="34" height="34" rx="11" fill="url(#ln)" opacity="0.13"/>')
+    add(f'<rect x="30" y="25" width="34" height="34" rx="11" fill="none" stroke="url(#ln)" stroke-width="1.5"/>')
+    add(f'<path d="M38 47 l6 -8 l5 4.5 l8 -12" fill="none" stroke="url(#ln)" stroke-width="2" '
         f'stroke-linecap="round" stroke-linejoin="round"/>')
-    add(f'<text x="72" y="47" fill="{t["text"]}" font-size="15" font-weight="700" letter-spacing="1.1">GITHUB AKTİVİTE</text>')
-    add(f'<text x="{W-36}" y="47" fill="{t["muted"]}" font-size="12" text-anchor="end">@{user} · son 12 ay</text>')
+    add(f'<text x="78" y="40" fill="{t["text"]}" font-size="15" font-weight="700">GitHub aktivite</text>')
+    add(f'<text x="78" y="55" fill="{t["muted"]}" font-size="10.5">Son 12 ayın katkı özeti</text>')
+    add(f'<rect x="{W-174}" y="29" width="138" height="26" rx="13" fill="{t["grid"]}"/>')
+    add(f'<circle cx="{W-158}" cy="42" r="3" fill="{t["up"]}"/>')
+    add(f'<text x="{W-148}" y="46" fill="{t["muted"]}" font-size="10.5">@{user}</text>')
 
     kpis = [
         ("SON 12 AY", fmt(s["total"]), s["total"], s["prev_total"], "geçen yıla göre"),
@@ -265,10 +269,11 @@ def render(s, user, today, theme):
 
     for i, (label, val, now, before, sub) in enumerate(kpis):
         x = 16 + i * (cw + gap)
-        add(f'<rect x="{x}" y="{ky}" width="{cw}" height="{kh}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>')
-        add(f'<text x="{x+18}" y="{ky+24}" fill="{t["muted"]}" font-size="10.5" letter-spacing="1.15">{label}</text>')
-        add(f'<text x="{x+18}" y="{ky+54}" fill="{t["text"]}" font-size="28" font-weight="700">{val}</text>')
-        base = ky + 76
+        add(f'<rect x="{x}" y="{ky}" width="{cw}" height="{kh}" rx="14" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+        add(f'<rect x="{x+1}" y="{ky+14}" width="3" height="64" rx="1.5" fill="url(#ln)" opacity="0.9"/>')
+        add(f'<text x="{x+20}" y="{ky+23}" fill="{t["muted"]}" font-size="10" font-weight="600" letter-spacing="1.25">{label}</text>')
+        add(f'<text x="{x+20}" y="{ky+57}" fill="{t["text"]}" font-size="30" font-weight="700">{val}</text>')
+        base = ky + 78
         if now is not None:
             if before:
                 pct = (now - before) / before * 100
@@ -392,15 +397,17 @@ def render_streak(s, theme):
     add = o.append
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
         f'font-family="{FONT}">')
+    add(f'<defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="{t["a1"]}"/><stop offset="1" stop-color="{t["a2"]}"/></linearGradient></defs>')
     add(f'<rect width="{W}" height="{H}" rx="14" fill="{t["bg"]}"/>')
     gap, cw, ch = 14, 313, 100
     x = 16
     for val, label, sub, accent in cards:
-        add(f'<rect x="{x}" y="16" width="{cw}" height="{ch}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
-        add(f'<text x="{x+24}" y="46" fill="{t["muted"]}" font-size="11" letter-spacing="1.2">{label}</text>')
+        add(f'<rect x="{x}" y="16" width="{cw}" height="{ch}" rx="14" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+        add(f'<rect x="{x+1}" y="30" width="3" height="68" rx="1.5" fill="url(#ln)" opacity="{1 if accent else .55}"/>')
+        add(f'<text x="{x+24}" y="43" fill="{t["muted"]}" font-size="10" font-weight="600" letter-spacing="1.3">{label}</text>')
         col = t["a1"] if accent else t["text"]
-        add(f'<text x="{x+24}" y="80" fill="{col}" font-size="32" font-weight="700">{val}</text>')
-        add(f'<text x="{x+24}" y="100" fill="{t["muted"]}" font-size="11">{sub}</text>')
+        add(f'<text x="{x+24}" y="78" fill="{col}" font-size="34" font-weight="700">{val}</text>')
+        add(f'<text x="{x+24}" y="101" fill="{t["muted"]}" font-size="10.5">{sub}</text>')
         x += cw + gap
     add("</svg>")
     return "\n".join(o)

@@ -46,7 +46,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
  
 ---
  
-### GitHub Aktivitem · GitHub Activity
+### GitHub Activity
  
 <p align="center">
   <picture>

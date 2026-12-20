@@ -50,8 +50,8 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
  
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Enes-berke&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF&stroke=30363D&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&currStreakNum=E6EDF3" />
-    <img alt="GitHub total contributions and streak stats" src="https://streak-stats.demolab.com?user=Enes-berke&hide_border=true&background=FFFFFF&ring=0969DA&fire=0969DA&currStreakLabel=0969DA&stroke=D0D7DE&sideNums=1F2328&sideLabels=57606A&dates=57606A&currStreakNum=1F2328" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg" />
+    <img alt="Toplam katkı ve seri" width="100%" src="assets/streak-light.svg" />
   </picture>
 </p>
  

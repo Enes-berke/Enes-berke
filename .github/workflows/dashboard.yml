@@ -2,13 +2,8 @@ name: GitHub aktivite dashboard
 
 on:
   schedule:
-    - cron: "7 * * * *"    # her saat başı güncellenir
+    - cron: "0 4 * * 1"    # pazartesi 07:00 TR
   workflow_dispatch:
-  push:
-    branches: [main, master]
-    paths:
-      - scripts/dashboard.py
-      - .github/workflows/dashboard.yml
 
 permissions:
   contents: write

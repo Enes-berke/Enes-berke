@@ -114,10 +114,12 @@ def compute(days, today):
     for d, c in cur.items():
         wd[d.weekday()] += c
 
+    streak = streak_stats(days, today)
 
     return {
         "total": sum(cur.values()),
         "prev_total": sum(prev.values()),
+        **streak,
         "monthly": [per_month[k] for k in keys],
         "monthly_prev": [per_month[(y - 1, m)] for y, m in keys],
         "month_keys": keys,
@@ -129,14 +131,61 @@ def compute(days, today):
     }
 
 
+def streak_stats(days, today):
+    """Tüm zamanların toplamı, güncel seri ve en uzun seri."""
+    active = sorted(d for d, c in days.items() if c > 0)
+    out = {
+        "all_total": sum(days.values()),
+        "first": active[0] if active else None,
+        "current": 0,
+        "current_start": None,
+        "current_end": None,
+        "longest": 0,
+        "longest_start": None,
+        "longest_end": None,
+    }
+    if not active:
+        return out
+
+    best = cur = 1
+    best_s = cur_s = active[0]
+    best_e = active[0]
+    for a, b in zip(active, active[1:]):
+        if (b - a).days == 1:
+            cur += 1
+        else:
+            cur = 1
+            cur_s = b
+        if cur > best:
+            best, best_s, best_e = cur, cur_s, b
+    out["longest"] = best
+    out["longest_start"] = best_s
+    out["longest_end"] = best_e
+
+    # Bugün henüz boşsa seri dünden devam eder; dün de boşsa seri kırılmıştır.
+    end = today if days.get(today, 0) > 0 else today - dt.timedelta(days=1)
+    if days.get(end, 0) > 0:
+        n = 0
+        d = end
+        while days.get(d, 0) > 0:
+            n += 1
+            d -= dt.timedelta(days=1)
+        out["current"] = n
+        out["current_end"] = end
+        out["current_start"] = end - dt.timedelta(days=n - 1)
+    return out
+
+
 # ---------------------------------------------------------------- çizim
 THEMES = {
     "dark": dict(bg="#0D1117", panel="#161B22", border="#30363D", text="#E6EDF3",
                  muted="#8B949E", grid="#21262D", a1="#22D3EE", a2="#A855F7",
-                 base="#6E7681", up="#3FB950", down="#F85149", pill_bg="#0F2A1C"),
+                 base="#6E7681", up="#3FB950", down="#F85149", pill_bg="#0F2A1C",
+                 pill_down="#3D1214"),
     "light": dict(bg="#FFFFFF", panel="#F6F8FA", border="#D0D7DE", text="#1F2328",
                   muted="#57606A", grid="#E6E9ED", a1="#0891B2", a2="#7C3AED",
-                  base="#8C959F", up="#1A7F37", down="#CF222E", pill_bg="#DAFBE1"),
+                  base="#8C959F", up="#1A7F37", down="#CF222E", pill_bg="#DAFBE1",
+                  pill_down="#FFEBE9"),
 }
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
 MONTHS_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
@@ -174,7 +223,7 @@ def fmt(n):
 
 def render(s, user, today, theme):
     t = THEMES[theme]
-    W, H = 1000, 470
+    W, H = 1000, 556
     o = []
     add = o.append
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -187,41 +236,53 @@ def render(s, user, today, theme):
 </defs>''')
     add(f'<rect width="{W}" height="{H}" rx="14" fill="{t["bg"]}"/>')
 
-    # --- başlık şeridi
-    add(f'<rect x="16" y="16" width="{W-32}" height="74" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
-    add(f'<rect x="32" y="33" width="40" height="40" rx="9" fill="none" stroke="url(#ln)" stroke-width="2"/>')
-    add(f'<path d="M40 62 l7 -9 l6 5 l9 -12" fill="none" stroke="url(#ln)" stroke-width="2.4" '
+    # --- başlık
+    add(f'<rect x="16" y="16" width="{W-32}" height="52" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+    add(f'<rect x="28" y="26" width="32" height="32" rx="8" fill="url(#ln)" opacity="0.16"/>')
+    add(f'<rect x="28" y="26" width="32" height="32" rx="8" fill="none" stroke="url(#ln)" stroke-width="1.5"/>')
+    add(f'<path d="M36 46 l6 -8 l5 4.5 l7 -11" fill="none" stroke="url(#ln)" stroke-width="2" '
         f'stroke-linecap="round" stroke-linejoin="round"/>')
-    add(f'<text x="84" y="50" fill="{t["text"]}" font-size="17" font-weight="700" letter-spacing="1">GITHUB AKTİVİTE</text>')
-    add(f'<text x="84" y="69" fill="{t["muted"]}" font-size="11" letter-spacing="1.5">@{user} · son 12 ay</text>')
+    add(f'<text x="72" y="47" fill="{t["text"]}" font-size="15" font-weight="700" letter-spacing="1.1">GITHUB AKTİVİTE</text>')
+    add(f'<text x="{W-36}" y="47" fill="{t["muted"]}" font-size="12" text-anchor="end">@{user} · son 12 ay</text>')
 
     kpis = [
-        ("TOPLAM KATKI", fmt(s["total"]), s["total"], s["prev_total"], "geçen yıla göre"),
+        ("SON 12 AY", fmt(s["total"]), s["total"], s["prev_total"], "geçen yıla göre"),
         ("BU AY", fmt(s["this_month"]), s["this_month"], s["last_month"], "geçen aya göre"),
         ("EN İYİ GÜN", fmt(s["best_day"][1]),
          None, None, f'{s["best_day"][0].day} {MONTHS_TR[s["best_day"][0].month-1]} {s["best_day"][0].year}'),
         ("AKTİF GÜN", f'{s["active"]}', None, None, f'365 günün %{round(s["active"]/365*100)}'),
     ]
-    x = 300
-    for label, val, now, before, sub in kpis:
-        add(f'<line x1="{x-16}" y1="32" x2="{x-16}" y2="74" stroke="{t["border"]}"/>')
-        add(f'<text x="{x}" y="40" fill="{t["muted"]}" font-size="10" letter-spacing="1.2">{label}</text>')
-        add(f'<text x="{x}" y="66" fill="{t["text"]}" font-size="22" font-weight="700">{val}</text>')
+    gap, cw, kh = 12, 233, 92
+    ky = 80
+
+    def chip(x, baseline, text, positive):
+        tw = len(text) * 6.6 + 16
+        bg = t["pill_bg"] if positive else t["pill_down"]
+        col = t["up"] if positive else t["down"]
+        add(f'<rect x="{x:.1f}" y="{baseline-13:.1f}" width="{tw:.1f}" height="18" rx="9" fill="{bg}"/>')
+        add(f'<text x="{x+8:.1f}" y="{baseline}" fill="{col}" font-size="11" font-weight="600">{text}</text>')
+        return tw
+
+    for i, (label, val, now, before, sub) in enumerate(kpis):
+        x = 16 + i * (cw + gap)
+        add(f'<rect x="{x}" y="{ky}" width="{cw}" height="{kh}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+        add(f'<text x="{x+18}" y="{ky+24}" fill="{t["muted"]}" font-size="10.5" letter-spacing="1.15">{label}</text>')
+        add(f'<text x="{x+18}" y="{ky+54}" fill="{t["text"]}" font-size="28" font-weight="700">{val}</text>')
+        base = ky + 76
         if now is not None:
             if before:
                 pct = (now - before) / before * 100
-                col = t["up"] if pct >= 0 else t["down"]
-                txt = f'{"▲" if pct >= 0 else "▼"} %{abs(pct):.0f}'
+                positive = pct >= 0
+                mark = f'{"▲" if positive else "▼"} %{abs(pct):.0f}'
             else:
-                col, txt = t["up"], "▲ yeni"
-            add(f'<text x="{x}" y="81" fill="{col}" font-size="10" font-weight="600">{txt} '
-                f'<tspan fill="{t["muted"]}" font-weight="400">{sub}</tspan></text>')
+                positive, mark = True, "yeni"
+            tw = chip(x + 18, base, mark, positive)
+            add(f'<text x="{x+18+tw+8:.1f}" y="{base}" fill="{t["muted"]}" font-size="11">{sub}</text>')
         else:
-            add(f'<text x="{x}" y="81" fill="{t["muted"]}" font-size="10">{sub}</text>')
-        x += 174
+            add(f'<text x="{x+18}" y="{base}" fill="{t["muted"]}" font-size="12">{sub}</text>')
 
     # --- ana grafik paneli
-    px, py, pw, ph = 16, 104, 640, 350
+    px, py, pw, ph = 16, 186, 640, 350
     add(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
     add(f'<text x="{px+20}" y="{py+30}" fill="{t["text"]}" font-size="13" font-weight="700" letter-spacing="1">AYLIK KATKILAR</text>')
     add(f'<text x="{px+20}" y="{py+48}" fill="{t["muted"]}" font-size="10.5">Son 12 ay, bir önceki yılın aynı aylarıyla</text>')
@@ -276,7 +337,7 @@ def render(s, user, today, theme):
     add(f'<circle cx="{lx_:.1f}" cy="{ly_:.1f}" r="4" fill="{t["a2"]}"/>')
 
     # --- sağ panel: gün dağılımı
-    rx, ry, rw, rh = 670, 104, 314, 350
+    rx, ry, rw, rh = 670, 186, 314, 350
     add(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
     add(f'<text x="{rx+20}" y="{ry+30}" fill="{t["text"]}" font-size="13" font-weight="700" letter-spacing="1">GÜNLERE GÖRE</text>')
     add(f'<text x="{rx+20}" y="{ry+48}" fill="{t["muted"]}" font-size="10.5">Haftanın hangi günü daha üretkenim?</text>')
@@ -295,6 +356,52 @@ def render(s, user, today, theme):
         add(f'<text x="{rx+rw-20}" y="{y+12}" fill="{t["a1"] if i == top else t["text"]}" font-size="11" font-weight="600" text-anchor="end">%{wd[i]/tot*100:.0f}</text>')
 
     add(f'<text x="{W-20}" y="{H-4}" fill="{t["muted"]}" font-size="8.5" text-anchor="end" opacity="0.7">güncellendi: {today.isoformat()}</text>')
+    add("</svg>")
+    return "\n".join(o)
+
+
+def fmt_day(d):
+    return f"{d.day} {MONTHS_TR[d.month - 1]} {d.year}"
+
+
+def fmt_span(a, b):
+    if a is None or b is None:
+        return "—"
+    if a == b:
+        return fmt_day(a)
+    if a.year == b.year and a.month == b.month:
+        return f"{a.day}–{b.day} {MONTHS_TR[a.month - 1]} {a.year}"
+    if a.year == b.year:
+        return f"{a.day} {MONTHS_TR[a.month - 1]} – {b.day} {MONTHS_TR[b.month - 1]} {a.year}"
+    return f"{fmt_day(a)} – {fmt_day(b)}"
+
+
+def render_streak(s, theme):
+    """Toplam katkı ve seriler. Dashboard ile aynı takvimden üretilir."""
+    t = THEMES[theme]
+    W, H = 1000, 132
+    cards = [
+        (fmt(s["all_total"]), "TOPLAM KATKI",
+         f"{fmt_day(s['first'])} – bugün" if s["first"] else "—", False),
+        (str(s["current"]), "GÜNCEL SERİ",
+         fmt_span(s["current_start"], s["current_end"]) if s["current"] else "bugün katkı yok", True),
+        (str(s["longest"]), "EN UZUN SERİ",
+         fmt_span(s["longest_start"], s["longest_end"]), False),
+    ]
+    o = []
+    add = o.append
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'font-family="{FONT}">')
+    add(f'<rect width="{W}" height="{H}" rx="14" fill="{t["bg"]}"/>')
+    gap, cw, ch = 14, 313, 100
+    x = 16
+    for val, label, sub, accent in cards:
+        add(f'<rect x="{x}" y="16" width="{cw}" height="{ch}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+        add(f'<text x="{x+24}" y="46" fill="{t["muted"]}" font-size="11" letter-spacing="1.2">{label}</text>')
+        col = t["a1"] if accent else t["text"]
+        add(f'<text x="{x+24}" y="80" fill="{col}" font-size="32" font-weight="700">{val}</text>')
+        add(f'<text x="{x+24}" y="100" fill="{t["muted"]}" font-size="11">{sub}</text>')
+        x += cw + gap
     add("</svg>")
     return "\n".join(o)
 
@@ -396,7 +503,7 @@ def main():
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
 
-    today = dt.date.today()
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     cur_start = today - dt.timedelta(days=364)
     prev_start = cur_start - dt.timedelta(days=365)
     if a.demo:
@@ -418,10 +525,13 @@ def main():
     for theme in THEMES:
         with open(os.path.join(a.out, f"dashboard-{theme}.svg"), "w", encoding="utf-8") as f:
             f.write(render(s, a.user, today, theme))
+        with open(os.path.join(a.out, f"streak-{theme}.svg"), "w", encoding="utf-8") as f:
+            f.write(render_streak(s, theme))
         for name, (title, sub, vals, labels, idx) in charts.items():
             with open(os.path.join(a.out, f"{name}-{theme}.svg"), "w", encoding="utf-8") as f:
                 f.write(render_chart(title, sub, vals, labels, theme, idx))
-    print("toplam:", s["total"], "| bu ay:", s["this_month"])
+    print("tüm zamanlar:", s["all_total"], "| son 12 ay:", s["total"],
+          "| seri:", s["current"], "| bu ay:", s["this_month"])
 
 
 if __name__ == "__main__":

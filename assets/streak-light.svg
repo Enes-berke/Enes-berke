@@ -4,13 +4,13 @@
 <rect x="16" y="16" width="313" height="100" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
 <rect x="17" y="30" width="3" height="68" rx="1.5" fill="url(#ln)" opacity="0.55"/>
 <text x="40" y="43" fill="#57606A" font-size="10" font-weight="600" letter-spacing="1.3">TOPLAM KATKI</text>
-<text x="40" y="78" fill="#1F2328" font-size="34" font-weight="700">620</text>
+<text x="40" y="78" fill="#1F2328" font-size="34" font-weight="700">634</text>
 <text x="40" y="101" fill="#57606A" font-size="10.5">8 Eki 2022 – bugün</text>
 <rect x="343" y="16" width="313" height="100" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
 <rect x="344" y="30" width="3" height="68" rx="1.5" fill="url(#ln)" opacity="1"/>
 <text x="367" y="43" fill="#57606A" font-size="10" font-weight="600" letter-spacing="1.3">GÜNCEL SERİ</text>
-<text x="367" y="78" fill="#0891B2" font-size="34" font-weight="700">7</text>
-<text x="367" y="101" fill="#57606A" font-size="10.5">14–20 Ara 2026</text>
+<text x="367" y="78" fill="#0891B2" font-size="34" font-weight="700">8</text>
+<text x="367" y="101" fill="#57606A" font-size="10.5">14–21 Ara 2026</text>
 <rect x="670" y="16" width="313" height="100" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
 <rect x="671" y="30" width="3" height="68" rx="1.5" fill="url(#ln)" opacity="0.55"/>
 <text x="694" y="43" fill="#57606A" font-size="10" font-weight="600" letter-spacing="1.3">EN UZUN SERİ</text>

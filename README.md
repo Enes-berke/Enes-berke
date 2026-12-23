@@ -69,7 +69,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
   </picture>
 </p>
 
-<details>
+<details open>
 <summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/baslik-gunluk-dark.svg" /><img alt="Günlük · son 30 gün" height="30" align="absmiddle" src="assets/baslik-gunluk-light.svg" /></picture></summary>
 <br>
 

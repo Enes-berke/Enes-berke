@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="206" viewBox="0 0 1000 206" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" role="img" aria-label="Repo görüntülenmeleri"><style>
+.in{animation:in .7s cubic-bezier(.2,.8,.2,1) backwards}
+.cell{animation:fade .5s ease-out backwards}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}
+.draw{stroke-dasharray:1;animation:draw 1.6s ease-out .4s backwards}
+.halo circle:not(.ring){stroke:none}.halo text{stroke-width:3px}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ring{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring{opacity:.4}}
+</style><defs><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6F8FA"/></linearGradient><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="24"/></filter></defs>
+<clipPath id="p"><rect x="16.0" y="8" width="968.0" height="190" rx="18"/></clipPath><rect x="16.0" y="8" width="968.0" height="190" rx="18" fill="url(#card)"/><g clip-path="url(#p)"><circle cx="106.0" cy="18.0" r="80" fill="#1D4ED8" opacity="0.16" filter="url(#blur)"/><circle cx="894.0" cy="188.0" r="85" fill="#7C3AED" opacity="0.16" filter="url(#blur)"/></g><rect x="16.0" y="8" width="968.0" height="190" rx="18" fill="none" stroke="#D0D7DE"/>
+<circle cx="57.0" cy="49" r="17" fill="#1D4ED8" fill-opacity=".15"/><g transform="translate(47.4 39.4) scale(.8)" fill="none" stroke="#1D4ED8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.8-6.5 10-6.5S19.6 7.7 22 12c-2.4 4.3-5.8 6.5-10 6.5S4.4 16.3 2 12z"/><circle cx="12" cy="12" r="3.1"/></g>
+<text x="84.0" y="54.0" font-size="14" fill="#1F2328" font-weight="600" text-anchor="start">Repo görüntülenmeleri</text>
+<text x="40.0" y="118.0" font-size="28" fill="#1F2328" font-weight="700" text-anchor="start">Veri toplanıyor</text>
+<text x="40.0" y="146.0" font-size="12" fill="#57606A" font-weight="400" text-anchor="start">İlk ölçümden sonra burada görünecek</text>
+</svg>

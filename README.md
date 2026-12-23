@@ -50,6 +50,20 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
  
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/views-dark.svg" />
+    <img alt="Repo görüntülenmeleri" width="100%" src="assets/views-light.svg" />
+  </picture>
+</p>
+ 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg" />
+    <img alt="Son 12 ayın katkı ısı haritası" width="100%" src="assets/heatmap-light.svg" />
+  </picture>
+</p>
+ 
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg" />
     <img alt="Toplam katkı ve seri" width="100%" src="assets/streak-light.svg" />
   </picture>
@@ -63,7 +77,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
 </p>
 
 <details>
-<summary><b>📅 Günlük</b> · son 30 gün</summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/baslik-gunluk-dark.svg" /><img alt="Günlük · son 30 gün" height="30" align="absmiddle" src="assets/baslik-gunluk-light.svg" /></picture></summary>
 <br>
 
 <picture>
@@ -74,7 +88,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
 </details>
 
 <details>
-<summary><b>🗓️ Haftalık</b> · son 26 hafta</summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/baslik-haftalik-dark.svg" /><img alt="Haftalık · son 26 hafta" height="30" align="absmiddle" src="assets/baslik-haftalik-light.svg" /></picture></summary>
 <br>
 
 <picture>
@@ -85,7 +99,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
 </details>
 
 <details>
-<summary><b>📈 Aylık</b> · son 12 ay</summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/baslik-aylik-dark.svg" /><img alt="Aylık · son 12 ay" height="30" align="absmiddle" src="assets/baslik-aylik-light.svg" /></picture></summary>
 <br>
 
 <picture>
@@ -96,7 +110,7 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
 </details>
 
 <details>
-<summary><b>🏆 Yıllık</b> · tüm yıllar</summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/baslik-yillik-dark.svg" /><img alt="Yıllık · tüm yıllar" height="30" align="absmiddle" src="assets/baslik-yillik-light.svg" /></picture></summary>
 <br>
 
 <picture>

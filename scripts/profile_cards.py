@@ -1,111 +1,18 @@
 #!/usr/bin/env python3
-"""Profil kartları: repo görüntülenmeleri, ısı haritası, seriler, aktivite ve dönemler.
+"""Profil kartları: katkı takvimi, seriler, aktivite ve dönemler.
 
 Kullanım:
-  GITHUB_TOKEN=... TRAFFIC_TOKEN=... python scripts/profile_cards.py --user Enes-berke
+  GITHUB_TOKEN=... python scripts/profile_cards.py --user Enes-berke
   python scripts/profile_cards.py --demo --out /tmp/onizleme     # örnek veri
-
-GitHub görüntülenme verisini yalnızca 14 gün saklar. Her çalıştırmada günlük
-sayılar data/traffic.json ile birleştirilir, böylece sayaç büyümeye devam eder.
-TRAFFIC_TOKEN yoksa diğer kartlar yine üretilir, sayaç olduğu yerde kalır.
 """
 import argparse
 import datetime as dt
 import json
 import os
-import random
-import urllib.error
-import urllib.parse
-import urllib.request
 
 from dashboard import (DAYS_TR, FONT, MONTHS_TR, THEMES, compute, demo_days, fetch_all_days,
-                       fmt, fmt_day, fmt_span, gql, nice_max, period_charts, smooth_path,
+                       fmt, fmt_day, fmt_span, nice_max, period_charts, smooth_path,
                        top_streaks)
-
-REPOS_QUERY = """
-query($login: String!, $after: String) {
-  user(login: $login) {
-    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100, after: $after) {
-      nodes { name }
-      pageInfo { hasNextPage endCursor }
-    }
-  }
-}"""
-
-
-# ---------------------------------------------------------------- veri
-def fetch_repos(user, token):
-    """Fork olmayan herkese açık repo adları."""
-    names, after = [], None
-    while True:
-        page = gql(token, REPOS_QUERY, {"login": user, "after": after})["user"]["repositories"]
-        names += [r["name"] for r in page["nodes"]]
-        if not page["pageInfo"]["hasNextPage"]:
-            return names
-        after = page["pageInfo"]["endCursor"]
-
-
-def load_traffic(path):
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    return {"since": None, "tracked": 0, "repos": {}}
-
-
-def update_traffic(store, user, repos, token, today):
-    """Son 14 günün sayılarını depoya işler; okunamayan reponun geçmişi korunur."""
-    ok = 0
-    for name in repos:
-        url = f"https://api.github.com/repos/{user}/{urllib.parse.quote(name)}/traffic/views"
-        req = urllib.request.Request(url, headers={
-            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-            "User-Agent": "profile-dashboard"})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                views = json.load(r)["views"]
-        except (urllib.error.URLError, TimeoutError) as e:
-            print(f"::warning::{name} görüntülenmeleri okunamadı: {e}")
-            continue
-        ok += 1
-        for v in views:
-            if v["count"]:
-                store["repos"].setdefault(name, {})[v["timestamp"][:10]] = [v["count"], v["uniques"]]
-    if ok:
-        store["tracked"] = ok
-        store["since"] = store["since"] or (today - dt.timedelta(days=13)).isoformat()
-
-
-def save_traffic(store, path):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(store, f, indent=1, sort_keys=True, ensure_ascii=False)
-        f.write("\n")
-
-
-def traffic_summary(store, today):
-    """Kart için özet; henüz hiç veri toplanmadıysa None."""
-    if not store["since"]:
-        return None
-    daily, uniques = {}, 0
-    for days in store["repos"].values():
-        for d, (count, uniq) in days.items():
-            day = dt.date.fromisoformat(d)
-            daily[day] = daily.get(day, 0) + count
-            uniques += uniq
-    since = dt.date.fromisoformat(store["since"])
-    # Sayacın başlamadığı günleri sıfır gibi çizmemek için seri "since"ten başlar.
-    start = max(since, today - dt.timedelta(days=29))
-    series = [daily.get(start + dt.timedelta(days=i), 0) for i in range((today - start).days + 1)]
-    return {
-        "total": sum(daily.values()),
-        "uniques": uniques,
-        "since": since,
-        "last14": sum(daily.get(today - dt.timedelta(days=i), 0) for i in range(14)),
-        "best": max(daily.values(), default=0),
-        "tracked": store["tracked"],
-        "series": series,
-    }
-
 
 # ---------------------------------------------------------------- çizim
 W, M = 1000, 16          # diğer kartlarla aynı genişlik ve kenar boşluğu
@@ -123,7 +30,6 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "capriola.jso
     CAPRIOLA = json.load(_f)
 ICONS = {
     "pulse": '<path d="M2.5 12.5h4l3-8 5 15 3-7h4"/>',
-    "eye": '<path d="M2 12c2.4-4.3 5.8-6.5 10-6.5S19.6 7.7 22 12c-2.4 4.3-5.8 6.5-10 6.5S4.4 16.3 2 12z"/><circle cx="12" cy="12" r="3.1"/>',
     "flame": '<path d="M12 2.8c.6 3.6 5.8 5.6 5.8 11a5.8 5.8 0 0 1-11.6 0c0-2.3 1.1-3.9 2.4-5.2.3 1.500 1 2.3 1.9 2.7C10.2 8 10.7 5 12 2.8z"/>',
     "day": '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/>',
     "week": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>',
@@ -202,42 +108,6 @@ def badge(cx, cy, name, col):
 def area_gradient(c):
     return (f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["a1"]}" stop-opacity=".3"/>'
             f'<stop offset="1" stop-color="{c["a1"]}" stop-opacity="0"/></linearGradient>')
-
-
-def render_views(v, today, theme):
-    c = colors(theme)
-    h = 190
-    body = [panel(M, 8, IW, h, c, "p", [(90, 10, 80, c["blue"]), (IW - 90, h - 10, 85, c["a2"])]),
-            badge(M + 41, 49, "eye", c["blue"]),
-            text(M + 68, 54, "Repo görüntülenmeleri", 14, c["text"], 600)]
-    if v is None:
-        body.append(text(M + 24, 118, "Veri toplanıyor", 28, c["text"], 700))
-        body.append(text(M + 24, 146, "İlk ölçümden sonra burada görünecek", 12, c["muted"]))
-        return document(h + 16, "Repo görüntülenmeleri", "\n".join(body), c)
-
-    body.append(text(M + 24, 124, fmt(v["total"]), 54, c["text"], 750))
-    body.append(text(M + 26, 158, f'{fmt_day(v["since"])} tarihinden beri · {fmt(v["uniques"])} günlük tekil', 12, c["muted"]))
-    for i, (label, value, col) in enumerate([("Son 14 gün", v["last14"], c["green"]),
-                                             ("En iyi gün", v["best"], c["amber"]),
-                                             ("İzlenen repo", v["tracked"], c["pink"])]):
-        y = 48 + i * 50
-        body.append(f'<circle cx="386" cy="{y-4}" r="3.5" fill="{col}"/>'
-                    + text(399, y, label, 12, c["muted"]) + text(399, y + 22, fmt(value), 19, c["text"], 700))
-
-    x0, x1, y0, y1 = 560, W - M - 36, 72, 164
-    s = v["series"]
-    title = "Son 30 gün" if len(s) == 30 else f"Son {len(s)} gün"
-    body.append(text(x0, 44, title, 12, c["muted"]))
-    body.append(text(W - M - 20, 44, f"güncellendi: {today.isoformat()}", 10, c["muted"], anchor="end"))
-    top = max(s + [1])
-    pts = [(x0 + (x1 - x0) * i / max(len(s) - 1, 1), y1 - (y1 - y0) * n / top) for i, n in enumerate(s)]
-    line = smooth_path(pts, y1)
-    body.append(f'<path d="{line} L{x1},{y1} L{x0},{y1} Z" fill="url(#area)" class="in"/>')
-    body.append(f'<path d="{line}" class="draw" pathLength="1" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linecap="round"/>')
-    ex, ey = pts[-1]
-    body.append(f'<circle class="ring" cx="{ex:.1f}" cy="{ey:.1f}" r="8" fill="none" stroke="{c["a2"]}" stroke-width="1.5"/>'
-                f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{c["a2"]}"/>')
-    return document(h + 16, "Repo görüntülenmeleri", "\n".join(body), c, area_gradient(c))
 
 
 def render_heatmap(days, today, theme):
@@ -473,24 +343,14 @@ def render_period(name, title, subtitle, values, labels, label_idx, theme):
 
 
 # ---------------------------------------------------------------- çalıştırma
-def demo(today):
-    rnd = random.Random(7)
-    store = {"since": (today - dt.timedelta(days=60)).isoformat(), "tracked": 3, "repos": {}}
-    for name, scale in (("a", 40), ("b", 25), ("c", 12)):
-        store["repos"][name] = {(today - dt.timedelta(days=i)).isoformat(): [n, n // 3 + 1]
-                                for i in range(61) for n in [int(rnd.random() ** 2 * scale) + 1]}
-    return store
-
-
-def write_cards(out, user, days, years, traffic, today):
+def write_cards(out, user, days, years, today):
     os.makedirs(out, exist_ok=True)
     start = today - dt.timedelta(days=364)
     last_year = {d: n for d, n in days.items() if start <= d <= today}
     periods = period_charts(days, today, years)
     summary = compute(days, today)
     for theme in THEMES:
-        cards = {"views": render_views(traffic, today, theme),
-                 "heatmap": render_heatmap(last_year, today, theme),
+        cards = {"heatmap": render_heatmap(last_year, today, theme),
                  "streak": render_streak(summary, days, today, theme),
                  "dashboard": render_activity(summary, user, today, theme)}
         for name, (title, subtitle, values, labels, label_idx) in periods.items():
@@ -505,26 +365,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="Enes-berke")
     ap.add_argument("--out", default="assets")
-    ap.add_argument("--data", default="data/traffic.json")
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
 
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
-    utc_today = dt.datetime.now(dt.timezone.utc).date()   # trafik günleri UTC
     if a.demo:
-        store = demo(utc_today)
         years = list(range(2022, today.year + 1))
         days = demo_days(dt.date(years[0], 1, 1), today)
     else:
         token = os.environ["GITHUB_TOKEN"]
         days, years = fetch_all_days(a.user, token, today)
-        store = load_traffic(a.data)
-        if os.environ.get("TRAFFIC_TOKEN"):
-            update_traffic(store, a.user, fetch_repos(a.user, token), os.environ["TRAFFIC_TOKEN"], utc_today)
-        else:
-            print("::warning::TRAFFIC_TOKEN tanımlı değil, görüntülenme sayacı güncellenmedi")
-        save_traffic(store, a.data)
-    write_cards(a.out, a.user, days, years, traffic_summary(store, utc_today), today)
+    write_cards(a.out, a.user, days, years, today)
     print("kartlar yazıldı:", a.out)
 
 

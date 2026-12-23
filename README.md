@@ -50,13 +50,6 @@ Based in Bursa, Turkey · Open to collaboration on AI, data and product developm
  
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/views-dark.svg" />
-    <img alt="Repo görüntülenmeleri" width="100%" src="assets/views-light.svg" />
-  </picture>
-</p>
- 
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg" />
     <img alt="Son 12 ayın katkı ısı haritası" width="100%" src="assets/heatmap-light.svg" />
   </picture>
